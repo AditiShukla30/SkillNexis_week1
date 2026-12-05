@@ -1,0 +1,43 @@
+
+[
+  {
+    "id": 1,
+    "title": "Getting Started with React",
+    "description": "Learn the basics of React and how to build interactive user interfaces.",
+    "category": "React",
+    "author": "Aditi",
+    "date": "December 1, 2026"
+  },
+  {
+    "id": 2,
+    "title": "Understanding HTML and CSS",
+    "description": "Explore HTML and CSS to create beautiful and structured websites.",
+    "category": "Web Development",
+    "author": "Rahul",
+    "date": "December 2, 2026"
+  },
+  {
+    "id": 3,
+    "title": "JavaScript for Beginners",
+    "description": "Understand JavaScript fundamentals and make your websites interactive.",
+    "category": "JavaScript",
+    "author": "Priya",
+    "date": "December 3, 2026"
+  },
+  {
+    "id": 4,
+    "title": "React Hooks Explained",
+    "description": "Learn how to use useState and useEffect in React applications.",
+    "category": "React",
+    "author": "Aditi",
+    "date": "December 4, 2026"
+  },
+  {
+    "id": 5,
+    "title": "Introduction to Responsive Design",
+    "description": "Discover how to make websites look great on mobile and desktop.",
+    "category": "Web Development",
+    "author": "Rahul",
+    "date": "December 5, 2026"
+  }
+]
