@@ -1,66 +1,68 @@
-import { useState } from "react";
 
+import { useState } from "react";
+import posts from "./data/posts.json";
 import Header from "./components/header";
-import Footer from "./components/footer";
-import Card from "./components/card";
-import Button from "./components/button";
-import Form from "./components/form";
+import PostCard from "./components/postcard";
+import "./App.css";
 
 function App() {
-  const [count, setCount] = useState(0);
+  const [search, setSearch] = useState("");
+  const [category, setCategory] = useState("All");
 
-  const cards = [
-    {
-      title: "HTML",
-      description: "HTML is used to structure web pages.",
-    },
-    {
-      title: "CSS",
-      description: "CSS is used to style web pages.",
-    },
-    {
-      title: "React",
-      description: "React is used to build user interfaces.",
-    },
+  const categories = [
+    "All",
+    ...new Set(posts.map((post) => post.category))
   ];
 
+  const filteredPosts = posts.filter((post) => {
+    const matchesSearch =
+      post.title.toLowerCase().includes(search.toLowerCase());
+
+    const matchesCategory =
+      category === "All" || post.category === category;
+
+    return matchesSearch && matchesCategory;
+  });
+
   return (
-    <div>
+    <div className="app">
       <Header />
 
       <main className="container">
-        <h2>Reusable React Components</h2>
 
-        {/* Dynamic rendering using props */}
-        <div className="card-container">
-          {cards.map((card, index) => (
-            <Card
-              key={index}
-              title={card.title}
-              description={card.description}
-            />
-          ))}
-        </div>
-
-        {/* Dynamic rendering using state */}
-        <div className="counter">
-          <h2>Counter: {count}</h2>
-
-          <Button
-            text="Increase Count"
-            onClick={() => setCount(count + 1)}
+        <div className="controls">
+          <input
+            type="text"
+            placeholder="Search blog posts..."
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
           />
 
-          <Button
-            text="Decrease Count"
-            onClick={() => setCount(count - 1)}
-          />
+          <select
+            value={category}
+            onChange={(e) => setCategory(e.target.value)}
+          >
+            {categories.map((cat) => (
+              <option key={cat} value={cat}>
+                {cat}
+              </option>
+            ))}
+          </select>
         </div>
 
-        <Form />
+        <h2 className="section-title">Latest Blog Posts</h2>
+
+        <div className="post-grid">
+          {filteredPosts.length > 0 ? (
+            filteredPosts.map((post) => (
+              <PostCard key={post.id} post={post} />
+            ))
+          ) : (
+            <p>No blog posts found.</p>
+          )}
+        </div>
+
       </main>
-
-      <Footer />
     </div>
   );
 }

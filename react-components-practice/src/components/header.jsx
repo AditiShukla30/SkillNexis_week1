@@ -1,8 +1,9 @@
+
 function Header() {
   return (
     <header className="header">
-      <h1>My React Project</h1>
-      <p>React Components Practice</p>
+      <h1>My React Blog</h1>
+      <p>Explore articles, tutorials and ideas.</p>
     </header>
   );
 }
